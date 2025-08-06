@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 22, 2025 at 09:53 AM
+-- Generation Time: Aug 06, 2025 at 07:36 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -108,10 +108,18 @@ CREATE TABLE `clients` (
   `alamat` varchar(255) NOT NULL,
   `jk` enum('L','P') NOT NULL,
   `tanggal_lahir` date NOT NULL,
+  `status` tinyint(4) NOT NULL,
   `foto` varchar(255) NOT NULL,
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `clients`
+--
+
+INSERT INTO `clients` (`id`, `created_at`, `updated_at`, `nama_lengkap`, `no_hp`, `alamat`, `jk`, `tanggal_lahir`, `status`, `foto`, `email`, `password`) VALUES
+(1, NULL, NULL, 'Ray Fanza kkk', '0875673837', 'Cibinong, Jawa Selatan, Indonesia', 'L', '2016-08-10', 1, 'client_img/5WsX27HI8RUIZhxWmKGdllTuX3xwtqsHp6Kq5w9q.jpg', 'rayfnzz@gmail.com', '123');
 
 -- --------------------------------------------------------
 
@@ -133,18 +141,28 @@ CREATE TABLE `contacts` (
 
 CREATE TABLE `doctors` (
   `id` bigint(20) UNSIGNED NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
   `nama_dokter` varchar(50) NOT NULL,
   `gelar_depan` varchar(20) NOT NULL,
   `gelar_belakang` varchar(20) NOT NULL,
   `spesialis` varchar(20) NOT NULL,
+  `status` tinyint(4) NOT NULL,
   `jk` enum('L','P') NOT NULL,
   `alamat` varchar(255) NOT NULL,
   `telepon` varchar(15) NOT NULL,
-  `agama` enum('I','H','B','K','P','L') NOT NULL,
-  `foto` varchar(255) NOT NULL
+  `agama` enum('I','K','P','B','H','A') NOT NULL,
+  `foto` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `doctors`
+--
+
+INSERT INTO `doctors` (`id`, `nama_dokter`, `gelar_depan`, `gelar_belakang`, `spesialis`, `status`, `jk`, `alamat`, `telepon`, `agama`, `foto`, `created_at`, `updated_at`) VALUES
+(1, 'Arif Budianto', 'Dr.', 'S.Pd', 'Syaraf', 1, 'L', 'Bogor, Jawa Barat', '08845637646', 'I', 'doctor_img/Is7pmePs8u6qYcWXzlecUja0SV0rr9g5OOO1jMR7.jpg', NULL, NULL),
+(2, 'arif', 'Dr.', 'S.Pd', 'kanker', 1, 'L', 'bojong', '08845637646', 'K', 'doctor_img/vm4BqTAF30ZN3LupJcHFiD2sI9K3px3S6kJGyiRf.jpg', NULL, NULL),
+(3, 'Retno', 'Dr.', 'Sjo', 'Jantung', 1, 'P', 'Bojong Gede', '08766537667', 'I', 'doctor_img/LcGM2Ti9sgp5tZwnsRQXGZuIf7TJhK7MgU4SQmgK.jpg', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -184,8 +202,8 @@ CREATE TABLE `hero` (
 --
 
 INSERT INTO `hero` (`id`, `judul1`, `judul2`, `judul3`, `url_img`, `aktif`, `created_at`, `updated_at`) VALUES
-(6, 'Irma Dherma Sakti', 'Jualan Dawet', 'Di Lampu Merah', 'hero_img/SZ9vcFMAPujQ0hDkP2pziZWUpondDCl6mIARnEZa.jpg', 0, NULL, NULL),
-(7, 'Arif Budiyanto', 'judul2 owdjghfejknv', 'kontol', 'hero_img/UtOxvUVqY7jX6qpKHW8qacB7GcDlnOxcVWut9hdA.jpg', 1, NULL, NULL);
+(11, 'Selamat Datang', 'Di Klinik', '12 SIJA 1', 'hero_img/4WVmNULaw5Fvgrbk22GWChk631ZW36disoBmd7Yh.jpg', 0, NULL, NULL),
+(19, 'pppppppppppppp', 'ppppppppppppppp', 'Jumpboadddd', 'hero_img/FBSAQraYbQ6lS91nfAvGKMAu8WuscSC1IDwfpwUd.jpg', 1, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -251,7 +269,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (10, '2025_02_19_021822_create_testimonials_table', 1),
 (11, '2025_02_19_021838_create_about_table', 1),
 (12, '2025_04_30_013252_create_hero_table', 1),
-(13, '2025_04_30_022851_create_service_slider_table', 1);
+(13, '2025_04_30_022851_create_service_slider_table', 1),
+(14, '2025_08_04_031423_create_doctors_table', 2),
+(15, '2025_08_04_044548_create_table_doctor', 3),
+(16, '2025_08_04_044847_create_table_doctor', 4);
 
 -- --------------------------------------------------------
 
@@ -345,7 +366,19 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('Otm2chZWSZqbzIrjbeZYii6MZ3rHPhxfdyMO4rq4', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiRk9US2dqZjc5amNFbWdONXNkRWoyU0oyWHhrRlg1ck9BN3dUU3ZzeSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjY6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9ob21lIjt9fQ==', 1747799200);
+('zUnz0ktB912E4wvLrNuby05gL0Uf4oeJKoSAZrLP', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiaElUV2JIUWpLVkl0bk1QeWNzYkpHNmh6dE9SanpJYlFjWlVidG9pcCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9jbGllbnRzIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1754370153);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `table_doctor`
+--
+
+CREATE TABLE `table_doctor` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -495,6 +528,12 @@ ALTER TABLE `sessions`
   ADD KEY `sessions_last_activity_index` (`last_activity`);
 
 --
+-- Indexes for table `table_doctor`
+--
+ALTER TABLE `table_doctor`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `testimonials`
 --
 ALTER TABLE `testimonials`
@@ -523,7 +562,7 @@ ALTER TABLE `about`
 -- AUTO_INCREMENT for table `clients`
 --
 ALTER TABLE `clients`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `contacts`
@@ -535,7 +574,7 @@ ALTER TABLE `contacts`
 -- AUTO_INCREMENT for table `doctors`
 --
 ALTER TABLE `doctors`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -547,7 +586,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `hero`
 --
 ALTER TABLE `hero`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -559,7 +598,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `registers`
@@ -586,6 +625,12 @@ ALTER TABLE `service_slider`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `table_doctor`
+--
+ALTER TABLE `table_doctor`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `testimonials`
 --
 ALTER TABLE `testimonials`
@@ -605,7 +650,6 @@ ALTER TABLE `users`
 -- Constraints for table `service_schedules`
 --
 ALTER TABLE `service_schedules`
-  ADD CONSTRAINT `service_schedules_id_dokter_foreign` FOREIGN KEY (`id_dokter`) REFERENCES `doctors` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `service_schedules_id_layanan_foreign` FOREIGN KEY (`id_layanan`) REFERENCES `services` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
